@@ -16,15 +16,18 @@ const Index = () => {
           <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground md:text-2xl">
             A semantic language and execution engine for benchmarking AI programs.
           </p>
-          <p className="mt-10 font-mono text-sm tracking-widest font-medium text-muted-foreground/70">
+          <a href="#install" className="mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground motion-safe:transition-opacity hover:opacity-90">
+            Get started
+          </a>
+          <p className="mt-8 font-mono text-sm tracking-widest font-medium text-muted-foreground/70">
             /&lt;task?&gt;/&lt;domain?&gt;/&lt;language?&gt;
           </p>
         </section>
 
         {/* Install */}
-        <section className="px-6 py-24">
+        <section id="install" aria-labelledby="install-heading" className="scroll-mt-20 px-6 py-24">
           <div className="mx-auto max-w-4xl">
-            <span className="section-label mb-4 block">Install</span>
+            <h2 id="install-heading" className="section-label mb-4">Install</h2>
             <CodeBlock
               code={`Install benchy from https://github.com/surus-lat/benchy (pip install -e .; requires Python 3.12+). Then help me write a benchmark YAML for my AI system and run it.`}
               language="prompt"
