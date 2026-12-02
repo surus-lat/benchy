@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import diagramOverview from "@/assets/benchy-diagram-overview.svg";
 import diagramOverviewDark from "@/assets/benchy-diagram-overview-dark.svg";
 import diagramContract from "@/assets/benchy-diagram-contract.svg";
@@ -12,14 +12,6 @@ const diagrams = [
 const ArchitectureDiagrams = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const pendingScrollRef = useRef(false);
-
-  const handleTabClick = (index: number) => {
-    pendingScrollRef.current = true;
-    setActiveTab(index);
-  };
-
   // Listen for theme changes
   useEffect(() => {
     const observer = new MutationObserver((mutations) => {
@@ -34,21 +26,6 @@ const ArchitectureDiagrams = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll after DOM updates to ensure consistent positioning
-  useLayoutEffect(() => {
-    if (!pendingScrollRef.current || !tabsRef.current) return;
-    pendingScrollRef.current = false;
-
-    const tabsRect = tabsRef.current.getBoundingClientRect();
-    const tabsTopOnPage = tabsRect.top + window.scrollY;
-    const header = document.querySelector("header");
-    const headerHeight = header?.getBoundingClientRect().height ?? 0;
-    const gap = 24; // breathing room below header
-    const targetY = tabsTopOnPage - headerHeight - gap;
-
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  }, [activeTab]);
-
   // Preload all diagrams on mount (both light and dark)
   useEffect(() => {
     diagrams.forEach((diagram) => {
@@ -62,12 +39,27 @@ const ArchitectureDiagrams = () => {
   return (
     <div className="space-y-6">
       {/* Pill-style tabs */}
-      <div className="flex justify-center gap-2 scroll-mt-24" ref={tabsRef}>
+      <div className="flex justify-center gap-2" role="tablist" aria-label="Architecture diagrams">
         {diagrams.map((diagram, index) => (
           <button
             key={diagram.id}
-            onClick={() => handleTabClick(index)}
-            className={`rounded-full px-5 py-2 font-mono text-sm transition-all ${
+            id={`architecture-tab-${diagram.id}`}
+            role="tab"
+            aria-selected={index === activeTab}
+            aria-controls={`architecture-panel-${diagram.id}`}
+            tabIndex={index === activeTab ? 0 : -1}
+            onClick={() => setActiveTab(index)}
+            onKeyDown={event => {
+              const last = diagrams.length - 1;
+              const next = event.key === "Home" ? 0 : event.key === "End" ? last
+                : event.key === "ArrowRight" ? (index + 1) % diagrams.length
+                : event.key === "ArrowLeft" ? (index + last) % diagrams.length : null;
+              if (next === null) return;
+              event.preventDefault();
+              setActiveTab(next);
+              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
+            }}
+            className={`min-h-11 rounded-full px-5 py-2 font-mono text-sm motion-safe:transition-colors ${
               activeTab === index
                 ? "bg-primary text-primary-foreground shadow-md"
                 : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -78,23 +70,16 @@ const ArchitectureDiagrams = () => {
         ))}
       </div>
 
-      {/* Diagram display - all rendered, visibility toggled */}
-      <div className="p-4">
-        <div className="flex justify-center">
-          {diagrams.map((diagram, index) => (
-            <img
-              key={diagram.id}
-              src={isDark ? diagram.srcDark : diagram.src}
-              alt={`Benchy architecture - ${diagram.label}`}
-              className={`max-w-full max-h-[65vh] w-auto h-auto ${activeTab !== index ? "hidden" : ""}`}
-              style={{ filter: "drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08))" }}
-            />
-          ))}
+      {diagrams.map((diagram, index) => (
+        <div key={diagram.id} id={`architecture-panel-${diagram.id}`} role="tabpanel"
+          aria-labelledby={`architecture-tab-${diagram.id}`} tabIndex={0} hidden={index !== activeTab} className="p-4">
+          <div className="flex justify-center">
+            <img src={isDark ? diagram.srcDark : diagram.src} alt={`Benchy architecture - ${diagram.label}`}
+              className="h-auto max-h-[65vh] w-auto max-w-full" />
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">{diagram.caption}</p>
         </div>
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          {diagrams[activeTab].caption}
-        </p>
-      </div>
+      ))}
     </div>
   );
 };
