@@ -70,11 +70,11 @@ const Index = () => {
 ontology_version: "1.0"
 
 benchmark:
-  task: extract          # /task/domain/language — the shared SURUS ontology
+  task: extract
   domain: finance
   language: es
 
-program:                 # the typed contract: P : X -> Y
+program:
   input:
     text: string
   output:
@@ -86,15 +86,15 @@ program:                 # the typed contract: P : X -> Y
     subtotal: float
     total: float
 
-scoring:                 # the output leaves ARE the scoring dimensions
+scoring:
   weights:
     invoice_number: 1
     date: 1
     supplier:
       name: 1
-      tax_id: 0          # validated, reported, but does not move the score
+      tax_id: 0
     subtotal: 1
-    total: 5             # what the business actually cares about
+    total: 5
   aggregator: weighted_mean
 
 data:
@@ -155,9 +155,9 @@ ai-system:
     date: 1
     supplier:
       name: 1
-      tax_id: 0    # validated, reported, but does not move the score
+      tax_id: 0
     subtotal: 1
-    total: 5       # what the business actually cares about
+    total: 5
   aggregator: weighted_mean`}
               language="yaml"
               title="scoring"
@@ -175,21 +175,24 @@ ai-system:
             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               A model, an optimized prompt, a workflow, a tool-using agent — all the same from outside: named fields in, named fields out.
             </p>
-            <CodeBlock
-              code={`# your own code, bound at the command line
-ai-system:
+            <div className="grid gap-6 md:grid-cols-2">
+              <CodeBlock
+                code={`ai-system:
   type: external
-  id: invoice-extractor-v7
-
-# or a model — benchy picks a built-in adapter
-ai-system:
+  id: invoice-extractor-v7`}
+                language="yaml"
+                title="your own code"
+              />
+              <CodeBlock
+                code={`ai-system:
   type: model
-  provider: together               # together | bedrock | openai
+  provider: together
   model: Qwen/Qwen3.8-2.4T-A95B
-  prompt: ./prompt.md              # optional`}
-              language="yaml"
-              title="ai-system"
-            />
+  prompt: ./prompt.md`}
+                language="yaml"
+                title="a model"
+              />
+            </div>
           </div>
         </section>
 
@@ -204,11 +207,9 @@ ai-system:
               YAML compiles to a canonical JSON IR; the engine consumes only the IR. Same benchmark, any provider — only <span className="font-mono text-base">ai-system</span> differs.
             </p>
             <CodeBlock
-              code={`# run straight from the YAML
-benchy run examples/invoices/benchmark.yaml \\
+              code={`benchy run examples/invoices/benchmark.yaml \\
   --adapter examples/invoices/system.py:extractor
 
-# or compile once and run from the IR — identical result
 benchy compile benchmark.yaml -o ir.json
 benchy run ir.json --adapter system.py:extractor`}
               title="terminal"
