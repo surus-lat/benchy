@@ -227,15 +227,13 @@
   /* Top-level sections (benchmark:, program:, scoring:, data:, ai-system:) are the file's map:
      a celeste fill with Ink text, the kit's "key phrase" treatment. box-shadow spreads the fill
      without padding, so trailing comments stay on their column. */
-  .tok-key-sec {
-    color: #121a20; font-weight: 600;
-    background: oklch(0.87 0.065 250);
-    box-shadow: 0 0 0 0.18em oklch(0.87 0.065 250);
-    border-radius: 2px;
-  }
-  .tok-key-0 { color: #f2f5f7; }                    /* top-level scalars: version, ontology_version */
-  .tok-key-1 { color: oklch(0.87 0.065 250); font-weight: 500; }
-  .tok-key-2 { color: oklch(0.80 0.045 250); }      /* leaves recede one step */
+  /* Top-level sections (benchmark:, program:, scoring:, data:, ai-system:) are the file's map:
+     color only, no fill. Brighter, more saturated celeste + weight carry the hierarchy; children
+     step down to neutral so the five sections are the only colored keys at the left edge. */
+  .tok-key-sec { color: oklch(0.86 0.11 250); font-weight: 600; }
+  .tok-key-0 { color: #b7bdc1; }                    /* top-level scalars: version, ontology_version */
+  .tok-key-1 { color: #e3e8ec; }                    /* second level: the contract's fields */
+  .tok-key-2 { color: #b7bdc1; }                    /* leaves recede one step */
 
   /* Copy: a quiet, always-visible pill so the reader knows the whole block is one click away.
      Static on purpose — no pulsing; the hint is the label and the tinted frame. */
