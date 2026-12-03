@@ -105,6 +105,7 @@ ai-system:
   id: invoice-extractor-v7`}
               language="yaml"
               title="benchmark.yaml"
+              reveal
             />
           </div>
         </section>

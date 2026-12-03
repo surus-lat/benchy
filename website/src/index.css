@@ -136,3 +136,88 @@
     background-size: 18px 18px;
   }
 }
+
+/* Code panels: SURUS Intelligence Layer code block, light mode ("pervinca instrumento",
+   surus-lat/brand intelligence-layers-platform/platform.css). Ink well, celeste offset plate,
+   crop marks, radius 3px, no blurred shadows. Slightly translucent so the floor reads through. */
+@layer components {
+  .code-panel {
+    --cp-ink: 18 26 32;                          /* --surus-ink #121A20 */
+    --cp-plate: oklch(0.87 0.065 250);           /* --surus-area-compras (celeste pastel) */
+    --cp-edge: #121a20;
+    position: relative;
+    border: 1px solid var(--cp-edge);
+    border-radius: 3px;
+    background: rgb(var(--cp-ink) / 0.94);
+    box-shadow: 6px 6px 0 0 var(--cp-plate);     /* the plate: hard offset, no blur */
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+    margin: 0 6px 6px 0;                         /* room for the plate inside the column */
+  }
+  .code-panel::before,
+  .code-panel::after {                           /* crop marks */
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .code-panel::before { top: -6px; left: -6px; border-top: 2px solid #121a20; border-left: 2px solid #121a20; }
+  .code-panel::after { right: -12px; bottom: -12px; border-right: 2px solid #121a20; border-bottom: 2px solid #121a20; }
+  .dark .code-panel { --cp-edge: rgb(255 255 255 / 0.10); background: rgb(var(--cp-ink) / 0.72); }
+  .dark .code-panel::before,
+  .dark .code-panel::after { border-color: rgb(242 245 247 / 0.35); }
+  .dark .code-panel { box-shadow: 6px 6px 0 0 oklch(0.87 0.065 250 / 0.35); }
+
+  .code-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px 10px 18px;
+    border-bottom: 1px dashed rgb(242 245 247 / 0.12);
+  }
+  .code-title {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 500 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+    color: #121a20; background: var(--cp-plate); padding: 5px 8px; border-radius: 3px;
+  }
+  .code-lang { font: 400 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #7e878e; }
+  .code-copy {
+    display: inline-flex; padding: 6px; border-radius: 3px; color: #7e878e;
+    transition: color 150ms ease, background-color 150ms ease, transform 160ms cubic-bezier(.16, 1, .3, 1);
+  }
+  .code-copy:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .code-copy:hover { color: #f2f5f7; background: rgb(242 245 247 / 0.06); }
+  }
+  .code-copy:focus-visible { outline: 2px solid var(--cp-plate); outline-offset: 2px; }
+
+  .code-body {
+    overflow-x: auto; padding: 18px 22px 22px; text-align: left;
+    font: 400 13.5px/1.7 var(--font-mono); color: #b7bdc1;   /* --surus-body */
+  }
+  .code-body ::selection { background: oklch(0.87 0.065 250 / 0.35); }
+
+  /* Tokens (light-mode codeblock roles: .c muted, .w text, .a flow-1, .s flow-2) */
+  .tok-com  { color: #98a1a8; font-style: italic; }
+  .tok-key  { color: oklch(0.87 0.065 250); }      /* celeste: the contract's names */
+  .tok-str  { color: oklch(0.87 0.065 300); }      /* lavender: values */
+  .tok-num  { color: oklch(0.87 0.065 20); }       /* salmon: weights, scores */
+  .tok-lit  { color: oklch(0.87 0.065 20); }
+  .tok-punc { color: #7e878e; }
+  .tok-cmd  { color: #f2f5f7; font-weight: 500; }
+  .tok-flag { color: oklch(0.87 0.065 250); }
+  .tok-url  { color: oklch(0.87 0.065 250); text-decoration: underline; text-decoration-color: rgb(242 245 247 / 0.2); text-underline-offset: 3px; }
+
+  /* Reveal: the long YAML arrives one top-level block at a time, once, so the reader gets
+     the file's map (benchmark → program → scoring → data → ai-system) before the detail. */
+  .code-panel[data-reveal] .ln { display: inline-block; }
+  .code-panel[data-reveal="out"] .ln { opacity: 0; transform: translateY(6px); }
+  .code-panel[data-reveal="in"] .ln {
+    opacity: 1; transform: none;
+    transition: opacity 360ms cubic-bezier(.16, 1, .3, 1) var(--d, 0ms),
+                transform 360ms cubic-bezier(.16, 1, .3, 1) var(--d, 0ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .code-panel[data-reveal="out"] .ln { transform: none; }
+    .code-panel[data-reveal="in"] .ln { transition: opacity 200ms ease calc(var(--d, 0ms) / 3); }
+  }
+}
