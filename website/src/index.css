@@ -225,9 +225,9 @@
 /* ── YAML levels + copy affordance ───────────────────────────────────────── */
 @layer components {
   /* Only the top-level sections (benchmark:, program:, scoring:, data:, ai-system:) carry color:
-     the kit's sol, warm against the Ink well. Every other key is neutral, so the five sections
+     the kit's pink pastel (--surus-area-rrhh, workflow F-03 in IL light). Every other key is neutral, so the five sections
      are the only colored words on the left edge. */
-  .code-body .tok-key-sec { color: oklch(0.86 0.09 80); font-weight: 600; }
+  .code-body .tok-key-sec { color: oklch(0.87 0.065 340); font-weight: 600; }   /* --surus-area-rrhh, IL light F-03 */
   .code-body .tok-key-0,
   .code-body .tok-key-1,
   .code-body .tok-key-2 { color: #d5dadd; }
