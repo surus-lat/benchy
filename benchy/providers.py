@@ -340,6 +340,10 @@ class OpenAIChat:
         """One content part per input leaf, named so the model knows what it is."""
         parts: list[dict] = []
         for name, child in types.at(self.input_schema, path)["fields"].items():
+            # An optional field (`options?`) is absent from the rows that do not use
+            # it, e.g. an open question in a mixed exam: nothing to send for it.
+            if name not in input_object and child.get("optional"):
+                continue
             value, here = input_object[name], path + (name,)
             if child["type"] == "object":
                 parts.extend(self._content(value, here))

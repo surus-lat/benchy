@@ -261,6 +261,26 @@ async def test_input_fields_reach_the_model_as_text(workspace, provider):
     assert "text: factura" in json.dumps(provider.payload["messages"])
 
 
+async def test_an_absent_optional_input_field_is_not_sent_and_does_not_break_the_call(tmp_path, provider):
+    # Mixed exam: `options?` is on the choice rows and absent from the open ones.
+    rows = [
+        {"input": {"question": "¿Por qué cayó?"}, "expected": {"answer": "x"}},
+        {"input": {"question": "¿Capital?", "options": {"a": "Roma", "b": "París", "c": "Lima", "d": "Quito"}},
+         "expected": {"answer": "París"}},
+    ]
+    (tmp_path / "exam.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    ir = benchmark(inp={"question": "string", "options?": {"a": "string", "b": "string", "c": "string", "d": "string"}},
+                   out={"answer": "string"})
+    provider.content = json.dumps({"answer": "x"})
+    await execute(ir, tmp_path, provider)
+    sent = [json.dumps(r["payload"]["messages"], ensure_ascii=False) for r in provider.requests]
+    assert len(sent) == 2
+    open_row = next(m for m in sent if "¿Por qué cayó?" in m)
+    assert "options" not in open_row
+    choice_row = next(m for m in sent if "¿Capital?" in m)
+    assert "options.b: París" in choice_row
+
+
 async def test_a_prompt_file_becomes_the_system_message(workspace, provider):
     (workspace / "prompt.md").write_text("You extract invoices.")
     await execute(benchmark(out={"supplier": "string", "total": "float"}, prompt="./prompt.md"), workspace, provider)
