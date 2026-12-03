@@ -57,7 +57,25 @@ const yamlLine = (line: string): ReactNode[] => {
   if (m) {
     out.push(m[1]);
     if (m[2]) out.push(tok("punc", m[2], 1));
-    out.push(tok("key", m[3], 2), tok("punc", m[4], 3), scalar(m[5], 4));
+    // Depth drives emphasis: top-level sections (benchmark, program, scoring...) are the
+    // reader's map, the second level is the contract, deeper levels recede.
+    const depth = Math.min(Math.floor(m[1].length / 2), 2);
+    if (depth === 0 && !m[5].trim()) {
+      out.push(
+        <span key={2} className="tok-key tok-key-sec">
+          {m[3] + m[4]}
+        </span>,
+        m[5],
+      );
+    } else {
+      out.push(
+        <span key={2} className={`tok-key tok-key-${depth}`}>
+          {m[3]}
+        </span>,
+        tok("punc", m[4], 3),
+        scalar(m[5], 4),
+      );
+    }
   } else if (body.trim()) out.push(scalar(body, 5));
   else out.push(body);
   if (comment) out.push(tok("com", comment, 6));
@@ -174,8 +192,21 @@ const CodeBlock = ({ code, language = "bash", title, wrap = false, reveal = fals
         <span className="code-title">{title ?? language}</span>
         <div className="flex items-center gap-2">
           <span className="code-lang">{language}</span>
-          <button onClick={handleCopy} className="code-copy" aria-label={copied ? "Copied" : "Copy code"}>
-            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="code-copy"
+            data-copied={copied || undefined}
+            aria-label={copied ? "Copied to clipboard" : `Copy ${title ?? language}`}
+          >
+            <span className="code-copy-icon" aria-hidden>
+              <Copy className="h-3.5 w-3.5" />
+              <Check className="h-3.5 w-3.5" />
+            </span>
+            <span className="code-copy-label" aria-hidden>
+              <span>Copy</span>
+              <span>Copied</span>
+            </span>
           </button>
         </div>
       </div>
