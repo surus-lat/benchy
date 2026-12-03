@@ -224,16 +224,13 @@
 
 /* ── YAML levels + copy affordance ───────────────────────────────────────── */
 @layer components {
-  /* Top-level sections (benchmark:, program:, scoring:, data:, ai-system:) are the file's map:
-     a celeste fill with Ink text, the kit's "key phrase" treatment. box-shadow spreads the fill
-     without padding, so trailing comments stay on their column. */
-  /* Top-level sections (benchmark:, program:, scoring:, data:, ai-system:) are the file's map:
-     color only, no fill. Brighter, more saturated celeste + weight carry the hierarchy; children
-     step down to neutral so the five sections are the only colored keys at the left edge. */
-  .tok-key-sec { color: oklch(0.86 0.11 250); font-weight: 600; }
-  .tok-key-0 { color: #b7bdc1; }                    /* top-level scalars: version, ontology_version */
-  .tok-key-1 { color: #e3e8ec; }                    /* second level: the contract's fields */
-  .tok-key-2 { color: #b7bdc1; }                    /* leaves recede one step */
+  /* Only the top-level sections (benchmark:, program:, scoring:, data:, ai-system:) carry color:
+     the kit's sol, warm against the Ink well. Every other key is neutral, so the five sections
+     are the only colored words on the left edge. */
+  .code-body .tok-key-sec { color: oklch(0.86 0.09 80); font-weight: 600; }
+  .code-body .tok-key-0,
+  .code-body .tok-key-1,
+  .code-body .tok-key-2 { color: #d5dadd; }
 
   /* Copy: a quiet, always-visible pill so the reader knows the whole block is one click away.
      Static on purpose — no pulsing; the hint is the label and the tinted frame. */
@@ -270,3 +267,6 @@
     .code-copy-icon > *, .code-copy-label > * { transform: none !important; filter: none !important; }
   }
 }
+
+  /* JSON keys follow the YAML: neutral; only YAML sections carry color. */
+  .code-body .tok-key:not([class*=tok-key-]) { color: #d5dadd; }

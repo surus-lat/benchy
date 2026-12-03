@@ -50,6 +50,9 @@ const scalar = (v: string, k: number): ReactNode => {
   );
 };
 
+// Literal class names so Tailwind keeps them (it drops classes built from template strings).
+const KEY_LEVEL = ["tok-key tok-key-0", "tok-key tok-key-1", "tok-key tok-key-2"];
+
 const yamlLine = (line: string): ReactNode[] => {
   const [body, comment] = splitComment(line);
   const out: ReactNode[] = [];
@@ -69,7 +72,7 @@ const yamlLine = (line: string): ReactNode[] => {
       );
     } else {
       out.push(
-        <span key={2} className={`tok-key tok-key-${depth}`}>
+        <span key={2} className={KEY_LEVEL[depth]}>
           {m[3]}
         </span>,
         tok("punc", m[4], 3),
