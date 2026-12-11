@@ -14,7 +14,7 @@ const Index = () => {
             benchy
           </h1>
           <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground md:text-2xl">
-            A semantic language and execution engine for benchmarking AI programs.
+            A semantic language and execution engine for creating ai-benchmarks.
           </p>
           <a href="#install" className="mt-8 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground motion-safe:transition-opacity hover:opacity-90">
             Get started
