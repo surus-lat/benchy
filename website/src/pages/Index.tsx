@@ -29,7 +29,7 @@ const Index = () => {
           <div className="mx-auto max-w-4xl">
             <h2 id="install-heading" className="section-label mb-4">Install</h2>
             <CodeBlock
-              code={`Install benchy from https://github.com/surus-lat/benchy (pip install -e .; requires Python 3.12+). Then help me write a benchmark YAML for my AI system and run it.`}
+              code={`Install benchy from https://github.com/surus-lat/benchy. Then help me write a benchmark YAML for my AI system and run it.`}
               language="prompt"
               title="copy, paste into your agent"
               wrap
